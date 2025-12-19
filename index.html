@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deluxe Detailer | Seu veículo zero novamente</title>
+<meta name="description" content="Deluxe Detailer em Florianópolis. Estética automotiva premium para carros e motos. Atendimento exclusivo com hora marcada.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ================= VARIÁVEIS ================= */
+:root{
+--gold:#d4af37;
+--bg:#0a0a0a;
+--card:#141414;
+--text:#ffffff;
+--muted:#a0a0a0;
+--transition:all .4s cubic-bezier(.23,1,.32,1);
+}
+
+/* ================= RESET ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+transition:var(--transition);
+}
+
+header.scrolled{
+background:rgba(10,10,10,.95);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(212,175,55,.2);
+padding:12px 5%;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:14px;
+text-decoration:none;
+}
+
+.logo img{
+height:42px;
+filter:drop-shadow(0 0 6px rgba(212,175,55,.4));
+}
+
+.logo span{
+font-family:'Playfair Display',serif;
+color:var(--gold);
+letter-spacing:2px;
+font-size:1.2rem;
+}
+
+/* ================= MENU ================= */
+.menu-btn{
+font-size:1.9rem;
+color:var(--gold);
+cursor:pointer;
+display:none;
+z-index:1101;
+}
+
+nav{
+position:fixed;
+inset:0;
+background:#080808;
+display:flex;
+align-items:center;
+justify-content:center;
+transform:translateX(100%);
+transition:var(--transition);
+z-index:1100;
+}
+
+nav.active{
+transform:translateX(0);
+}
+
+nav ul{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:42px;
+text-align:center;
+}
+
+nav a{
+text-decoration:none;
+color:#fff;
+font-size:1.2rem;
+font-weight:600;
+text-transform:uppercase;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--gold);
+}
+
+.nav-close{
+position:absolute;
+top:30px;
+right:30px;
+font-size:2.2rem;
+color:var(--gold);
+cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:160px 20px 80px;
+background:
+linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.95)),
+url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=1920')
+center/cover no-repeat;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(2.4rem,8vw,4.5rem);
+margin-bottom:25px;
+text-transform:uppercase;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+color:var(--muted);
+}
+
+.hero a{
+display:inline-block;
+margin-top:40px;
+padding:18px 45px;
+background:var(--gold);
+color:#000;
+font-weight:700;
+text-decoration:none;
+border-radius:4px;
+transition:.3s;
+}
+
+.hero a:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 30px rgba(212,175,55,.35);
+}
+
+/* ================= SEÇÕES ================= */
+section{
+padding:120px 5%;
+}
+
+.section-title{
+text-align:center;
+font-family:'Playfair Display',serif;
+color:var(--gold);
+margin-bottom:60px;
+text-transform:uppercase;
+}
+
+/* ================= SERVIÇOS ================= */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.service{
+background:var(--card);
+padding:50px 40px;
+border:1px solid rgba(255,255,255,.05);
+text-align:center;
+transition:var(--transition);
+}
+
+.service:hover{
+transform:translateY(-10px);
+border-color:rgba(212,175,55,.3);
+}
+
+.service i{
+font-size:2.6rem;
+color:var(--gold);
+margin-bottom:25px;
+}
+
+/* ================= TABELA ================= */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:16px;border-bottom:1px solid #222}
+th{color:var(--gold)}
+
+/* ================= DEPOIMENTOS ================= */
+.slider{
+display:flex;
+transition:.8s cubic-bezier(.77,0,.175,1);
+}
+
+.slide{
+min-width:100%;
+padding:50px 20px;
+text-align:center;
+}
+
+.slide p{
+font-style:italic;
+font-size:1.3rem;
+color:var(--muted);
+}
+
+.slide span{
+display:block;
+margin-top:20px;
+color:var(--gold);
+letter-spacing:3px;
+}
+
+/* ================= CONTATO ================= */
+.contact-icons{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.contact-box{
+width:220px;
+height:220px;
+background:var(--card);
+border:1px solid rgba(212,175,55,.2);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:15px;
+text-decoration:none;
+color:#fff;
+transition:var(--transition);
+}
+
+.contact-box i{
+font-size:3rem;
+color:var(--gold);
+}
+
+.contact-box:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(212,175,55,.2);
+}
+
+/* ================= DECOR ================= */
+.decor{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:80px;
+opacity:.15;
+}
+
+.decor i{
+font-size:3rem;
+animation:float 6s ease-in-out infinite;
+}
+
+.decor i:nth-child(2){animation-delay:1s}
+.decor i:nth-child(3){animation-delay:2s}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+/* ================= FOOTER ================= */
+footer{
+text-align:center;
+padding:80px 20px;
+background:#050505;
+color:#555;
+}
+
+/* ================= WHATSAPP ================= */
+.whatsapp{
+position:fixed;
+bottom:30px;
+left:30px;
+width:65px;
+height:65px;
+border-radius:50%;
+background:#25d366;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:2rem;
+z-index:999;
+}
+
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+.menu-btn{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<a class="whatsapp" target="_blank" href="https://wa.me/554899998782">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<header id="navbar">
+<a href="#" class="logo">
+<img src="moto.jpg" alt="Deluxe Detailer">
+<span>DELUXE DETAILER</span>
+</a>
+
+<i class="fas fa-bars menu-btn" id="openMenu"></i>
+
+<nav id="nav">
+<i class="fas fa-times nav-close" id="closeMenu"></i>
+<ul>
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#precos">Preços</a></li>
+<li><a href="#depoimentos">Depoimentos</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>Seu veículo zero novamente</h1>
+<p>Estética automotiva premium em Florianópolis. Técnica, proteção e acabamento de alto padrão.</p>
+<a target="_blank" href="https://wa.me/554899998782">Agendar pelo WhatsApp</a>
+</div>
+</section>
+
+<section id="servicos">
+<h2 class="section-title">Serviços</h2>
+<div class="services">
+<div class="service"><i class="fas fa-motorcycle"></i><h3>Motos Premium</h3><p>Detalhamento técnico completo.</p></div>
+<div class="service"><i class="fas fa-car"></i><h3>Carros</h3><p>Correção e proteção de pintura.</p></div>
+<div class="service"><i class="fas fa-shield"></i><h3>Vitrificação</h3><p>Proteção contra maresia e raios UV.</p></div>
+</div>
+</section>
+
+<section id="precos">
+<h2 class="section-title">Tabela de Preços</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Serviço</th><th>Valor Médio</th></tr>
+<tr><td>Lavagem Técnica Moto</td><td>R$ 100 a R$ 250</td></tr>
+<tr><td>Polimento + Vitrificação (Moto)</td><td>R$ 500 a R$ 1.500</td></tr>
+<tr><td>Lavagem Detalhada (Carro)</td><td>R$ 180 a R$ 400</td></tr>
+<tr><td>Higienização Interna</td><td>R$ 450 a R$ 900</td></tr>
+<tr><td>Polimento Técnico</td><td>R$ 700 a R$ 1.800</td></tr>
+<tr><td>Vitrificação de Pintura</td><td>R$ 1.200 a R$ 3.500</td></tr>
+</table>
+</div>
+</section>
+
+<section id="depoimentos">
+<h2 class="section-title">Depoimentos</h2>
+<div style="overflow:hidden">
+<div class="slider" id="slider">
+<div class="slide"><p>"Trabalho impecável."</p><span>RICARDO</span></div>
+<div class="slide"><p>"Outro nível de acabamento."</p><span>CAMILA</span></div>
+<div class="slide"><p>"Vale cada centavo."</p><span>FELIPE</span></div>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<h2 class="section-title">Contato</h2>
+<div class="contact-icons">
+<a class="contact-box" target="_blank" href="https://wa.me/554899998782">
+<i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+</a>
+<a class="contact-box" target="_blank" href="https://www.instagram.com/deluxe_detailerr">
+<i class="fab fa-instagram"></i><span>Instagram</span>
+</a>
+</div>
+
+<div class="decor">
+<i class="fas fa-car"></i>
+<i class="fas fa-motorcycle"></i>
+<i class="fas fa-shield-alt"></i>
+</div>
+</section>
+
+<footer>
+© 2026 Deluxe Detailer • Florianópolis
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+const openMenu = document.getElementById('openMenu');   // ☰
+const closeMenu = document.getElementById('closeMenu'); // X
+const navbar = document.getElementById('navbar');
+
+/* ABRIR MENU */
+openMenu.addEventListener('click', () => {
+  nav.classList.add('active');
+  openMenu.style.display = 'none';
+  closeMenu.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+});
+
+/* FECHAR MENU */
+function closeNav() {
+  nav.classList.remove('active');
+  openMenu.style.display = 'block';
+  closeMenu.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+closeMenu.addEventListener('click', closeNav);
+
+/* FECHA AO CLICAR EM LINK */
+document.querySelectorAll('#nav a').forEach(link => {
+  link.addEventListener('click', closeNav);
+});
+
+/* HEADER SCROLL */
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+/* SLIDER */
+let index = 0;
+setInterval(() => {
+  const slider = document.getElementById('slider');
+  if (!slider) return;
+  index = (index + 1) % slider.children.length;
+  slider.style.transform = `translateX(-${index * 100}%)`;
+}, 5000);
+
+
+function closeNav(){
+nav.classList.remove('active');
+document.body.style.overflow = '';
+}
+
+window.addEventListener('scroll',()=>{
+document.getElementById('navbar')
+.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      observer.unobserve(entry.target); // anima só uma vez
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+reveals.forEach(el => observer.observe(el));
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
